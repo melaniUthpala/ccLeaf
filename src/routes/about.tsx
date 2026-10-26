@@ -1,0 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Benefits, Testimonials } from "@/components/site/HomeSections";
+import { pageHead } from "@/lib/page-head";
+export const Route = createFileRoute("/about")({head: () => pageHead("About ccLeaf", "A creative motion-graphics website built as an internship learning project."),component: () => <main><section className="section-wrap"><p className="eyebrow text-lime">Made for creators</p><h1 className="page-title mt-3">About ccLeaf</h1><p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">A home for polished animation ideas and a faster creative workflow. ccLeaf is an internship learning project inspired by the structure of a motion-graphics platform, with original replacement imagery and sample content.</p></section><Benefits /><Testimonials /></main>});

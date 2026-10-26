@@ -1,0 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { CheckCircle } from "lucide-react";
+import { pageHead } from "@/lib/page-head";
+export const Route = createFileRoute("/status")({head: () => pageHead("Website status", "Availability of the ccLeaf website demonstration."),component: () => <main className="section-wrap"><h1 className="page-title">Website status</h1><p className="mt-5 flex items-center gap-3 text-success"><CheckCircle />Website available</p><div className="mt-10 max-w-2xl divide-y divide-border">{[{name:"Website",status:"Available"},{name:"Catalog previews",status:"Available"},{name:"Accounts & payments",status:"Not connected"},{name:"Video rendering",status:"Not connected"}].map(s => <div className="flex justify-between gap-4 py-5" key={s.name}><span>{s.name}</span><span className="text-muted-foreground">{s.status}</span></div>)}</div></main>});

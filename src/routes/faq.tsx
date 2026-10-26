@@ -1,0 +1,8 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FAQList } from "@/components/site/FAQSection";
+import { faqs, faqCategories } from "@/data/content";
+import { pageHead } from "@/lib/page-head";
+export const Route = createFileRoute("/faq")({ head: () => pageHead("Frequently asked questions", "Find answers about ccLeaf compatibility, editor, plans and support."), component: FAQ });
+function FAQ() { const [category,setCategory] = useState("All"); const [query,setQuery] = useState(""); const items=faqs.filter(f => (category === "All" || f.category === category) && `${f.q} ${f.a}`.toLowerCase().includes(query.toLowerCase())); return <main className="section-wrap"><h1 className="page-title">Frequently asked questions</h1><div className="mt-10 grid gap-12 lg:grid-cols-[240px_1fr]"><aside><p className="eyebrow text-muted-foreground">Filter</p><div className="mt-4 flex flex-wrap gap-2 lg:flex-col">{faqCategories.map(c => <Button key={c} variant={category === c ? "secondary" : "ghost"} className="justify-start" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</Button>)}</div><p className="mt-10 text-sm">Still have questions? We're here to help!</p><Button asChild className="mt-4"><Link to="/contact">Contact support</Link></Button></aside><div><input aria-label="Search questions" value={query} onChange={e => setQuery(e.target.value)} className="field mb-5" placeholder="Search questions" /><FAQList key={category + query} items={items} />{items.length === 0 && <p className="py-10 text-muted-foreground">No matching questions.</p>}</div></div></main>; }
