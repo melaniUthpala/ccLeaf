@@ -37,7 +37,7 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <div className="hidden h-[540px] grid-cols-3 gap-4 lg:grid">
+        <div className="grid h-[210px] grid-cols-3 gap-3 pb-4 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] lg:h-[540px] lg:gap-4 lg:pb-0 lg:[mask-image:none]">
           <Column images={oneline} />
           <Column images={twoline} reverse />
           <Column images={threeline} />

@@ -6,14 +6,14 @@ export function Stats() {
   const list = [...creators, ...creators];
   return (
     <section className="py-12">
-      <div className="flex flex-wrap justify-center gap-x-[100px] gap-y-8">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-6 md:gap-x-[100px] md:gap-y-8">
         {stats.map((s) => (
           <div key={s.label} className="text-center">
-            <div className="font-display font-bold leading-tight" style={{ fontSize: 54 }}>
+            <div className="font-display text-[31px] font-bold leading-tight md:text-[54px]">
               <span style={{ background: "linear-gradient(180deg, #ffffff 25%, #b9a5ff 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{s.value}</span>
               <span className="text-lime">+</span>
             </div>
-            <div className="text-foreground/85">{s.label}</div>
+            <div className="text-[13px] text-foreground/85 md:text-base">{s.label}</div>
           </div>
         ))}
       </div>

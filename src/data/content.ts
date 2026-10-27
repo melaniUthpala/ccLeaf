@@ -17,12 +17,12 @@ import benefitCraft from "@/assets/benefits/benefit-craft-styles.webp";
 
 export const imagery = { motionTitle, results, challenge };
 export const categories = [
-  { title: "SaaS", slug: "saas-intro", text: "Explain your product clearly and make every feature look polished", img: catChallenges },
-  { title: "Gaming", slug: "gaming", text: "Animations that match the pace and energy of gaming content", img: catGaming },
-  { title: "Documentary", slug: "documentary", text: "Everything you need to tell stories that keep viewers hooked", img: catDocumentary },
-  { title: "Social reminders", slug: "reminders", text: "Creative ways to turn viewers into subscribers and followers", img: catReminders },
-  { title: "Challenges", slug: "challenges", text: "Animations that bring the energy and stakes of challenge content to life", img: catSaas },
-  { title: "Motion titles", slug: "tech", text: "Endless ways to make your words move and match your style", img: catMotionTitles },
+  { title: "SaaS", slug: "saas-intro", text: "Explain your product clearly and make every feature look polished", img: catChallenges, video: "https://storage.googleapis.com/ccleaf_assets_bucket/assets/finance%20preview.mp4" },
+  { title: "Gaming", slug: "gaming", text: "Animations that match the pace and energy of gaming content", img: catGaming, video: "https://storage.googleapis.com/ccleaf_assets_bucket/assets/gaming%20previews.mp4" },
+  { title: "Documentary", slug: "documentary", text: "Everything you need to tell stories that keep viewers hooked", img: catDocumentary, video: "https://storage.googleapis.com/ccleaf_assets_bucket/assets/Reviews%20Previews.mp4" },
+  { title: "Social reminders", slug: "reminders", text: "Creative ways to turn viewers into subscribers and followers", img: catReminders, video: "https://storage.googleapis.com/ccleaf_assets_bucket/assets/reminder%20preview.mp4" },
+  { title: "Challenges", slug: "challenges", text: "Animations that bring the energy and stakes of challenge content to life", img: catSaas, video: "https://storage.googleapis.com/ccleaf_assets_bucket/assets/challenge%20preview.mp4" },
+  { title: "Motion titles", slug: "tech", text: "Endless ways to make your words move and match your style", img: catMotionTitles, video: "https://storage.googleapis.com/ccleaf_assets_bucket/assets/MotionTitles%20Previews.mp4" },
 ];
 export const steps = [
   { title: "Pick an animation", time: "~10s", text: "Choose from 500+ proven animations", img: stepPick },
