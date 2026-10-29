@@ -1,9 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { brand } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
+import { signIn } from "@/lib/auth";
 import authSide from "@/assets/auth-side.png";
 
 const PURPLE = "#6d4aff";
@@ -49,6 +50,7 @@ export function AccountForm({ register = false }: { register?: boolean }) {
   const [confirm, setConfirm] = useState("");
   const [updates, setUpdates] = useState(true);
   const [notice, setNotice] = useState("");
+  const navigate = useNavigate();
 
   const rules = [
     { label: "Use at least 10 characters", ok: password.length >= 10 },
@@ -62,7 +64,9 @@ export function AccountForm({ register = false }: { register?: boolean }) {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!canSubmit) return;
-    setNotice("This is the account screen demonstration. No account or session was created.");
+    // DEMO: any email + any password works. Save the user, then open the dashboard.
+    signIn(email);
+    navigate({ to: "/app" });
   };
 
   return (
