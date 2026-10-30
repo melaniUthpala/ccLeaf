@@ -187,3 +187,10 @@ export function categoryOf(title: string): CategoryId {
   if (/notification|reminder|alarm|timer|checklist|objective|badge|chat|message|tweet|alert|follow|sub |toggle|check pop/i.test(title)) return "reminders";
   return "basics";
 }
+
+const byId = new Map<string, Animation>(allAnimations.map((a) => [a.id, a]));
+
+/** Find one animation by its id (slug). */
+export function getAnimation(id: string): Animation | undefined {
+  return byId.get(id);
+}
