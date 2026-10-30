@@ -14,7 +14,7 @@ export const Route = createFileRoute("/app/plans")({
 function AppPlans() {
   return (
     <>
-      <PricingPage />
+      <PricingPage inApp />
       <AppFooter />
     </>
   );

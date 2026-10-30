@@ -1,12 +1,34 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { Archive, Brush, Camera, Check, Download, Eye, Infinity as InfinityIcon, Layers, Play, X, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { Testimonials, FinalCTA } from "@/components/site/HomeSections";
 import { FAQSection } from "@/components/site/FAQSection";
 import { brand } from "@/data/site";
+import { useAppUi } from "@/components/app/ui-context";
 
+
+/** true when this page is shown inside the dashboard (/app/plans) */
+const InAppContext = createContext(false);
+
+/** Plan button: public site -> sign-up page. Inside the dashboard -> demo message (no payment exists). */
+function PlanLink({ className, style, children }: { className?: string; style?: CSSProperties; children: ReactNode }) {
+  const inApp = useContext(InAppContext);
+  const { notify } = useAppUi();
+  if (inApp) {
+    return (
+      <button type="button" className={className} style={style} onClick={() => notify("Checkout is not part of this demo. No payment is taken.")}>
+        {children}
+      </button>
+    );
+  }
+  return (
+    <Link to="/register" className={className} style={style}>
+      {children}
+    </Link>
+  );
+}
 
 type Tone = "lime" | "grey" | "purple" | "white" | "dim";
 type Row = { icon: LucideIcon | "logo"; label: string; value: string; tone: Tone };
@@ -253,18 +275,18 @@ function PlanCard({ p, yearly }: { p: Plan; yearly: boolean }) {
           <span className="ml-1 text-[13px] text-muted-foreground">{yearly ? "billed annually" : "billed monthly"}</span>
         </div>
 
-        <Link to="/register" className="mt-4 flex h-[46px] items-center justify-center rounded-xl text-[17px] font-semibold" style={threeD(p.colors)}>
+        <PlanLink className="mt-4 flex h-[46px] items-center justify-center rounded-xl text-[17px] font-semibold" style={threeD(p.colors)}>
           {yearly ? p.cta.yearly : p.cta.monthly}
-        </Link>
+        </PlanLink>
         {yearly && (
           <p className="mt-2 rounded-xl px-3 py-2.5 text-center text-[14px] text-muted-foreground" style={{ background: "#0f1013" }}>
             <span className="font-bold text-white">Save ${p.save}</span> compared to monthly
           </p>
         )}
         {p.trial && (
-          <Link to="/register" className="mt-3 flex h-[44px] items-center justify-center rounded-xl text-[15px] font-semibold" style={{ background: p.trial.bg, color: p.trial.fg }}>
+          <PlanLink className="mt-3 flex h-[44px] items-center justify-center rounded-xl text-[15px] font-semibold" style={{ background: p.trial.bg, color: p.trial.fg }}>
             Free 1-day trial
-          </Link>
+          </PlanLink>
         )}
 
         {p.unlimited && (
@@ -326,10 +348,11 @@ const compare: { group: string; rows: { label: string; values: (string | true)[]
   },
 ];
 
-export function PricingPage() {
+export function PricingPage({ inApp = false }: { inApp?: boolean }) {
   const [yearly, setYearly] = useState(true);
   const cols = "grid-cols-[1.2fr_1fr_1fr_1fr]";
   return (
+    <InAppContext.Provider value={inApp}>
     <main>
       <section className="px-5 pb-10 pt-12">
         <div className="mx-auto max-w-[1135px]">
@@ -362,7 +385,7 @@ export function PricingPage() {
                     ${yearly ? p.yearly[0] : p.monthly}{yearly && <sup className="ml-1 text-[11px] text-white/60">{p.yearly[1]}</sup>}
                   </p>
                   <p className="mt-1 text-[11px] text-white/50">per month + tax, billed {yearly ? "annually" : "monthly"}</p>
-                  <Link to="/register" className="mt-3 flex h-10 items-center justify-center rounded-[10px] text-[15px] font-semibold" style={threeD(p.colors)}>{p.compareCta}</Link>
+                  <PlanLink className="mt-3 flex h-10 items-center justify-center rounded-[10px] text-[15px] font-semibold" style={threeD(p.colors)}>{p.compareCta}</PlanLink>
                 </div>
               ))}
             </div>
@@ -393,5 +416,6 @@ export function PricingPage() {
       <FAQSection />
       <FinalCTA />
     </main>
+    </InAppContext.Provider>
   );
 }

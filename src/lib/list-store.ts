@@ -44,6 +44,13 @@ export function createListStore(key: string) {
       const cur = parse(readRaw());
       write(cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]);
     }, []);
-    return { items, has, toggle };
+    const add = useCallback((v: string) => {
+      const cur = parse(readRaw());
+      if (!cur.includes(v)) write([...cur, v]);
+    }, []);
+    const remove = useCallback((v: string) => {
+      write(parse(readRaw()).filter((x) => x !== v));
+    }, []);
+    return { items, has, toggle, add, remove };
   };
 }

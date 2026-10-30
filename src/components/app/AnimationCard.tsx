@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Ellipsis, Heart, Plus } from "lucide-react";
+import { AddToCollectionMenu } from "@/components/app/AddToCollection";
 import { KindIcon } from "@/components/app/KindIcon";
 import { useAppUi } from "@/components/app/ui-context";
 import type { Animation } from "@/data/animations";
@@ -34,6 +35,7 @@ export function AnimationCard({ item }: { item: Animation }) {
   const { openPreview, notify } = useAppUi();
   const { isFav, toggle } = useFavs();
   const fav = isFav(item.id);
+  const [adding, setAdding] = useState(false);
 
   return (
     <article className="group relative rounded-[18px] border-2 border-transparent p-2 transition-colors hover:border-[#2f6bff] hover:bg-[#0c0e14] focus-within:border-[#2f6bff] focus-within:bg-[#0c0e14]">
@@ -50,13 +52,16 @@ export function AnimationCard({ item }: { item: Animation }) {
         </div>
       </button>
 
-      <div className="absolute right-4 top-4 z-20 flex flex-col gap-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100">
+      <div className={`absolute right-4 top-4 z-20 flex flex-col gap-2 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100 ${adding ? "opacity-100" : "opacity-0"}`}>
         <button type="button" aria-label={fav ? "Remove from favourites" : "Add to favourites"} aria-pressed={fav} onClick={() => toggle(item.id)} className={roundAction}>
           <Heart className={`h-[14px] w-[14px] ${fav ? "fill-[#ff4d8d] text-[#ff4d8d]" : ""}`} />
         </button>
-        <button type="button" aria-label="Add to collection" onClick={() => notify("Adding to collections is not part of this demo yet.")} className={roundAction}>
-          <Plus className="h-[15px] w-[15px]" />
-        </button>
+        <div className="relative">
+          <button type="button" aria-label="Add to collection" aria-expanded={adding} onClick={() => setAdding((a) => !a)} className={roundAction}>
+            <Plus className="h-[15px] w-[15px]" />
+          </button>
+          {adding && <AddToCollectionMenu item={item} onClose={() => setAdding(false)} />}
+        </div>
         <button type="button" aria-label="More options" onClick={() => notify("More options are not part of this demo yet.")} className={roundAction}>
           <Ellipsis className="h-[15px] w-[15px]" />
         </button>
