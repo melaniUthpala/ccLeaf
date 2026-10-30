@@ -7,9 +7,9 @@ export type AppUi = {
   notify: (message: string) => void;
   /** close the mobile drawer (no-op on desktop) */
   closeDrawer: () => void;
-  /** open the preview popup for an animation (demo) */
-  openPreview: (item: Animation) => void;
+  /** open the "Add to collection" window for an animation */
+  openAddToCollection: (item: Animation) => void;
 };
 
-export const AppUiContext = createContext<AppUi>({ notify: () => {}, closeDrawer: () => {}, openPreview: () => {} });
+export const AppUiContext = createContext<AppUi>({ notify: () => {}, closeDrawer: () => {}, openAddToCollection: () => {} });
 export const useAppUi = () => useContext(AppUiContext);

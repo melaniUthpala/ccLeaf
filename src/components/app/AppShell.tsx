@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { PreviewModal } from "@/components/app/PreviewModal";
+import { AddToCollectionDialog } from "@/components/app/AddToCollectionDialog";
 import { Sidebar } from "@/components/app/Sidebar";
 import { TopBar } from "@/components/app/TopBar";
 import { AppUiContext, type AppUi } from "@/components/app/ui-context";
@@ -22,11 +22,12 @@ export function AppShell() {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const pageLayout = pathname === "/app/plans";
+  const editorLayout = pathname.startsWith("/app/animation/");
 
   const [drawer, setDrawer] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [preview, setPreview] = useState<Animation | null>(null);
+  const [addTarget, setAddTarget] = useState<Animation | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const panelRef = useRef<HTMLElement>(null);
 
@@ -79,15 +80,19 @@ export function AppShell() {
     toastTimer.current = setTimeout(() => setToast(null), 2600);
   }, []);
   const closeDrawer = useCallback(() => setDrawer(false), []);
-  const openPreview = useCallback((item: Animation) => setPreview(item), []);
-  const closePreview = useCallback(() => setPreview(null), []);
-  const ui = useMemo<AppUi>(() => ({ notify, closeDrawer, openPreview }), [notify, closeDrawer, openPreview]);
+  const openAddToCollection = useCallback((item: Animation) => setAddTarget(item), []);
+  const closeAddToCollection = useCallback(() => setAddTarget(null), []);
+  const ui = useMemo<AppUi>(() => ({ notify, closeDrawer, openAddToCollection }), [notify, closeDrawer, openAddToCollection]);
 
   if (!ready || !user) return <div className="min-h-dvh bg-[#0a0a0d]" />;
 
   return (
     <AppUiContext.Provider value={ui}>
-      {pageLayout ? (
+      {editorLayout ? (
+        <div className="min-h-dvh bg-black text-[#e8e8ec]">
+          <Outlet />
+        </div>
+      ) : pageLayout ? (
         <div className="min-h-dvh bg-black text-[#e8e8ec]">
           <TopBar user={user} motionActive={false} floating onOpenDrawer={() => setDrawer(true)} />
           <Outlet />
@@ -125,7 +130,7 @@ export function AppShell() {
         </aside>
       </div>
 
-      <PreviewModal item={preview} onClose={closePreview} />
+      <AddToCollectionDialog item={addTarget} onClose={closeAddToCollection} />
 
       {/* demo message */}
       <div

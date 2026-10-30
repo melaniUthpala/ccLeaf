@@ -29,6 +29,7 @@ import { Route as AppPlansRouteImport } from './routes/app.plans'
 import { Route as CCategoryRouteImport } from './routes/c.$category'
 import { Route as LegalPolicyRouteImport } from './routes/legal.$policy'
 import { Route as ResourcesPageRouteImport } from './routes/resources.$page'
+import { Route as AppAnimationIdRouteImport } from './routes/app.animation.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -130,6 +131,11 @@ const ResourcesPageRoute = ResourcesPageRouteImport.update({
   path: '/resources/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAnimationIdRoute = AppAnimationIdRouteImport.update({
+  id: '/animation/$id',
+  path: '/animation/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/legal/$policy': typeof LegalPolicyRoute
   '/resources/$page': typeof ResourcesPageRoute
   '/app/': typeof AppIndexRoute
+  '/app/animation/$id': typeof AppAnimationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/legal/$policy': typeof LegalPolicyRoute
   '/resources/$page': typeof ResourcesPageRoute
   '/app': typeof AppIndexRoute
+  '/app/animation/$id': typeof AppAnimationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -196,6 +204,7 @@ export interface FileRoutesById {
   '/legal/$policy': typeof LegalPolicyRoute
   '/resources/$page': typeof ResourcesPageRoute
   '/app/': typeof AppIndexRoute
+  '/app/animation/$id': typeof AppAnimationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/legal/$policy'
     | '/resources/$page'
     | '/app/'
+    | '/app/animation/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/legal/$policy'
     | '/resources/$page'
     | '/app'
+    | '/app/animation/$id'
   id:
     | '__root__'
     | '/'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/legal/$policy'
     | '/resources/$page'
     | '/app/'
+    | '/app/animation/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -425,6 +437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesPageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/animation/$id': {
+      id: '/app/animation/$id'
+      path: '/animation/$id'
+      fullPath: '/app/animation/$id'
+      preLoaderRoute: typeof AppAnimationIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -434,6 +453,7 @@ interface AppRouteChildren {
   AppNewDropsRoute: typeof AppNewDropsRoute
   AppPlansRoute: typeof AppPlansRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppAnimationIdRoute: typeof AppAnimationIdRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -442,6 +462,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppNewDropsRoute: AppNewDropsRoute,
   AppPlansRoute: AppPlansRoute,
   AppIndexRoute: AppIndexRoute,
+  AppAnimationIdRoute: AppAnimationIdRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

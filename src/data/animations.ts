@@ -9,7 +9,10 @@ export type Animation = {
   title: string;
   kind: AnimKind;
   isNew: boolean;
+  /** small looping clip shown on cards */
   video?: string;
+  /** bigger clip used on the editor page (falls back to video) */
+  preview?: string;
 };
 
 const slug = (t: string) =>
@@ -96,7 +99,8 @@ const make = (title: string, kind: AnimKind, isNew = false): Animation => ({
   title,
   kind,
   isNew,
-  video: videoByTitle[title],
+  video: videoByTitle[title]?.thumb,
+  preview: videoByTitle[title]?.preview,
 });
 for (const [title, kind, isNew] of seed) byTitle.set(title, make(title, kind, isNew));
 // working videos from the first catalog attempts that are not in the screenshots
@@ -177,12 +181,9 @@ export type CategoryId = "reminders" | "gaming" | "challenges" | "insights" | "b
 export const categoryIds: CategoryId[] = ["reminders", "gaming", "challenges", "insights", "basics"];
 
 export function categoryOf(title: string): CategoryId {
-  if (/gta|minecraft|roblox|pok[eé]mon|game|twitch|stronghold/i.test(title)) return "gaming";
-  if (/challenge|calendar|leader ?board|tracker|progress|counter|timeline/i.test(title)) return "challenges";
-  if (/stats|trends|graph|google|feature|product|imac|iphone|macbook|presentation|apple|saas/i.test(title)) return "insights";
-  if (/notification|reminder|badge|chat|message|tweet|alert|follow|sub /i.test(title)) return "reminders";
+  if (/gta|minecraft|roblox|pok[eé]|fortnite|game|twitch|stronghold|crafting|enchanting|boss|weapon|armor|samurai|players map|joining team|discord/i.test(title)) return "gaming";
+  if (/challenge|calendar|leader ?board|tracker|progress|counter|counting|timeline|true or false|creator codes|achievement/i.test(title)) return "challenges";
+  if (/stats|trends?|graph|google|search|feature|product|imac|iphone|macbook|presentation|apple|saas|compare|comparison|review|rating|likes/i.test(title)) return "insights";
+  if (/notification|reminder|alarm|timer|checklist|objective|badge|chat|message|tweet|alert|follow|sub |toggle|check pop/i.test(title)) return "reminders";
   return "basics";
 }
-
-/** Find an animation by its id (used for collection contents). */
-export const getAnimation = (id: string): Animation | undefined => allAnimations.find((a) => a.id === id);

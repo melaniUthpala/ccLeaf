@@ -55,7 +55,7 @@ Melani Uthpala – [GitHub](https://github.com/melaniUthpala)
 After login the user lands in a replica of the ccLeaf app dashboard.
 
 - **Login is a demo**: any email + any password works. The session is `localStorage["ccleaf-user"]` (`src/lib/auth.ts`). `/app/*` redirects to `/login` when nobody is signed in. Sign out returns to `/`.
-- **Routes**: `/app` (For you), `/app/new-drops`, `/app/animations` (supports `?q=` and `?tab=`), `/app/collections`, `/app/plans` (same pricing content as `/plans`, plus the dashboard footer).
+- **Routes**: `/app` (For you), `/app/new-drops`, `/app/animations` (supports `?q=` and `?tab=`), `/app/collections`, `/app/plans` (same pricing content as `/plans`, plus the dashboard footer), `/app/animation/:id` (the "original" page of one animation: demo editor with preview, customise panel, export popup).
 - **Saved in the browser**: pins `ccleaf-pins`, hearted animations `ccleaf-favs`, collections `ccleaf-collections` and `ccleaf-collection-items`, sidebar state `ccleaf-sidebar-collapsed`.
-- **Not included**: real customise / export / rendering (needs a backend). The preview popup and the Customise button are demos.
+- **Not included**: real rendering / export (needs a backend). The editor only changes a demo preview (text, colours, image, speed, scale); Export and Snap show a message.
 - **Git**: work lives on the branch `dashboard`. Do not merge it into `main` (main is deployed publicly on Vercel).

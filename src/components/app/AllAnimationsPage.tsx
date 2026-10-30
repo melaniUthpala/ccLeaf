@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Bell, Crown, Gamepad2, Sparkles, Trophy, type LucideIcon } from "lucide-react";
 import { AnimationGrid } from "@/components/app/AnimationGrid";
 import { Dropdown, type DropdownOption } from "@/components/app/Dropdown";
 import { MotionIcon } from "@/components/app/icons";
 import { ShowMoreButton } from "@/components/app/ShowMoreButton";
 import { Logo } from "@/components/site/Logo";
 import { allAnimations, categoryIds, categoryOf, type CategoryId } from "@/data/animations";
+import { categoryIcons } from "@/data/animation-videos";
 
-const tabs: { id: CategoryId; label: string; icon: LucideIcon; color: string; fill?: boolean }[] = [
-  { id: "reminders", label: "Reminders", icon: Bell, color: "#ff4d4d", fill: true },
-  { id: "gaming", label: "Gaming", icon: Gamepad2, color: "#22d3ee", fill: true },
-  { id: "challenges", label: "Challenges", icon: Trophy, color: "#ff5ec4", fill: true },
-  { id: "insights", label: "Insights", icon: Crown, color: "#a6ff00", fill: true },
-  { id: "basics", label: "Basics", icon: Sparkles, color: "#ffd23f", fill: true },
+const tabs: { id: CategoryId; label: string }[] = [
+  { id: "reminders", label: "Reminders" },
+  { id: "gaming", label: "Gaming" },
+  { id: "challenges", label: "Challenges" },
+  { id: "insights", label: "Insights" },
+  { id: "basics", label: "Basics" },
 ];
 
 type FilterValue = "all" | "play" | "star" | "bolt" | "new";
@@ -121,7 +121,7 @@ export function AllAnimationsPage({ q, tab }: { q?: string; tab?: string }) {
       <div className="mx-auto w-full max-w-[1260px] px-[clamp(14px,4vw,52px)]">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-2">
           <div className="flex flex-wrap gap-[10px]" role="tablist" aria-label="Categories">
-            {tabs.map(({ id, label, icon: Icon, color, fill }) => {
+            {tabs.map(({ id, label }) => {
               const on = activeTab === id;
               return (
                 <button
@@ -134,7 +134,7 @@ export function AllAnimationsPage({ q, tab }: { q?: string; tab?: string }) {
                     on ? "bg-[#26262d] text-white ring-1 ring-white/25" : "bg-[#121217] text-[#b8bac4] hover:bg-[#1a1a20] hover:text-white"
                   }`}
                 >
-                  <Icon className="h-[17px] w-[17px]" style={{ color, fill: fill ? color : "none" }} />
+                  {categoryIcons[id] && <img src={categoryIcons[id]} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" draggable={false} />}
                   {label}
                 </button>
               );

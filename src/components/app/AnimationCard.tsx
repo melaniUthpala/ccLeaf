@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Ellipsis, Heart, Plus } from "lucide-react";
-import { AddToCollectionMenu } from "@/components/app/AddToCollection";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, Ellipsis, Heart, Plus } from "lucide-react";
 import { KindIcon } from "@/components/app/KindIcon";
 import { useAppUi } from "@/components/app/ui-context";
 import type { Animation } from "@/data/animations";
@@ -30,16 +30,29 @@ export function LazyVideo({ src, className = "h-full w-full object-cover" }: { s
 const roundAction =
   "grid h-7 w-7 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/80";
 
-/** One animation: video thumbnail, title with type icon, hover actions. Click opens the preview. */
+/** One animation: video thumbnail, title with type icon, hover actions. Click opens the editor page. */
 export function AnimationCard({ item }: { item: Animation }) {
-  const { openPreview, notify } = useAppUi();
+  const { openAddToCollection } = useAppUi();
   const { isFav, toggle } = useFavs();
   const fav = isFav(item.id);
-  const [adding, setAdding] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const menuBox = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onDown = (e: MouseEvent) => menuBox.current && !menuBox.current.contains(e.target as Node) && setMenu(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
 
   return (
     <article className="group relative rounded-[18px] border-2 border-transparent p-2 transition-colors hover:border-[#2f6bff] hover:bg-[#0c0e14] focus-within:border-[#2f6bff] focus-within:bg-[#0c0e14]">
-      <button type="button" onClick={() => openPreview(item)} className="block w-full text-left outline-none" aria-label={`Preview ${item.title}`}>
+      <Link to="/app/animation/$id" params={{ id: item.id }} className="block w-full text-left outline-none" aria-label={`Open ${item.title}`}>
         <div className="thumb-pattern relative aspect-video overflow-hidden rounded-xl">
           {item.video && <LazyVideo src={item.video} />}
           {item.isNew && (
@@ -50,21 +63,38 @@ export function AnimationCard({ item }: { item: Animation }) {
           <KindIcon kind={item.kind} className="h-4 w-4 shrink-0" />
           <span className="truncate text-[15.5px] font-medium text-white">{item.title}</span>
         </div>
-      </button>
+      </Link>
 
-      <div className={`absolute right-4 top-4 z-20 flex flex-col gap-2 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100 ${adding ? "opacity-100" : "opacity-0"}`}>
+      <div className={`absolute right-4 top-4 z-20 flex flex-col gap-2 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100 ${menu ? "opacity-100" : "opacity-0"}`}>
         <button type="button" aria-label={fav ? "Remove from favourites" : "Add to favourites"} aria-pressed={fav} onClick={() => toggle(item.id)} className={roundAction}>
           <Heart className={`h-[14px] w-[14px] ${fav ? "fill-[#ff4d8d] text-[#ff4d8d]" : ""}`} />
         </button>
-        <div className="relative">
-          <button type="button" aria-label="Add to collection" aria-expanded={adding} onClick={() => setAdding((a) => !a)} className={roundAction}>
-            <Plus className="h-[15px] w-[15px]" />
-          </button>
-          {adding && <AddToCollectionMenu item={item} onClose={() => setAdding(false)} />}
-        </div>
-        <button type="button" aria-label="More options" onClick={() => notify("More options are not part of this demo yet.")} className={roundAction}>
-          <Ellipsis className="h-[15px] w-[15px]" />
+        <button type="button" aria-label="Save to collection" onClick={() => openAddToCollection(item)} className={roundAction}>
+          <Plus className="h-[15px] w-[15px]" />
         </button>
+        <div ref={menuBox} className="relative">
+          <button type="button" aria-label="More options" aria-expanded={menu} aria-haspopup="menu" onClick={() => setMenu((m) => !m)} className={roundAction}>
+            <Ellipsis className="h-[15px] w-[15px]" />
+          </button>
+          {menu && (
+            <div role="menu" className="absolute right-0 top-[calc(100%+8px)] z-30 w-[207px] rounded-2xl border border-[#26272c] bg-black p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.75)]">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenu(false);
+                  openAddToCollection(item);
+                }}
+                className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] text-white hover:bg-white/[0.07]"
+              >
+                <Plus className="h-[18px] w-[18px]" /> Save to collection
+              </button>
+              <Link to="/app/animation/$id" params={{ id: item.id }} role="menuitem" className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] text-white hover:bg-white/[0.07]">
+                <ArrowLeft className="h-[18px] w-[18px]" /> Go to original
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );
