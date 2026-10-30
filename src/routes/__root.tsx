@@ -123,7 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const bare = pathname === "/login" || pathname === "/register";
+  const bare = pathname === "/login" || pathname === "/register" || pathname === "/app" || pathname.startsWith("/app/");
 
   return (
     <QueryClientProvider client={queryClient}>

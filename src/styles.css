@@ -205,3 +205,23 @@
 @media(max-width:767px) { .section-wrap { padding:48px 20px; }.section-title { font-size:24px; }.section-heading { align-items:flex-start; flex-direction:column; gap:20px; }.benefit-row { grid-template-columns:1fr; gap:28px; }.benefit-reverse > :first-child { order:0; }.benefit-reverse > :last-child { order:0; }.page-title { font-size:30px; }.preview-title { font-size:24px; } }
 @media(prefers-reduced-motion:reduce) { .animate-scroll-up,.animate-scroll-down,.animate-marquee,.preview-playing { animation:none; } * { scroll-behavior:auto; } }
 @media(max-width:767px) { .footer-links { gap:24px; font-size:16px; } .footer-links h3 { color:var(--muted-foreground); opacity:.7; font-size:13px; font-weight:500; margin-bottom:6px; } }
+
+/* ============ Dashboard (/app) ============ */
+.app-scroll { scrollbar-width: thin; scrollbar-color: #3a3b42 transparent; }
+.app-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-scroll::-webkit-scrollbar-track { background: transparent; }
+.app-scroll::-webkit-scrollbar-thumb { background: #3a3b42; border-radius: 999px; }
+.app-scroll::-webkit-scrollbar-thumb:hover { background: #4a4b53; }
+/* green "Get Started" bar (sidebar + user menu) */
+.get-started {
+  background: linear-gradient(180deg, #589c05 0%, #286008 22%, #0d3a05 50%, #286008 78%, #569a05 100%);
+  box-shadow: inset 0 0 0 1px rgba(120, 200, 20, 0.35), 0 0 14px rgba(110, 190, 10, 0.18);
+  transition: filter 0.2s;
+}
+.get-started:hover { filter: brightness(1.15); }
+
+/* dark "ccLeaf" pattern shown behind / instead of animation previews */
+.thumb-pattern {
+  background-color: #101013;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cg fill='%23ffffff' fill-opacity='.07' font-family='Arial,sans-serif' font-weight='700' font-size='13'%3E%3Cg transform='translate(18 80) rotate(-22)'%3E%3Cpath d='M0 -4c4-6 10-7 12-7 0 3-1 10-7 13 0-3-2-5-5-6z'/%3E%3Ctext x='17' y='0'%3EccLeaf%3C/text%3E%3C/g%3E%3Cg transform='translate(105 42) rotate(-22)'%3E%3Cpath d='M0 -4c4-6 10-7 12-7 0 3-1 10-7 13 0-3-2-5-5-6z'/%3E%3Ctext x='17' y='0'%3EccLeaf%3C/text%3E%3C/g%3E%3C/g%3E%3Cpath d='M150 112c-18-10-24-30-14-52 18 4 30 20 14 52z' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='2'/%3E%3C/svg%3E");
+}

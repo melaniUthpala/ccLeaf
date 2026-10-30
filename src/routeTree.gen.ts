@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AffiliatesRouteImport } from './routes/affiliates'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -20,9 +21,15 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAnimationsRouteImport } from './routes/app.animations'
+import { Route as AppCollectionsRouteImport } from './routes/app.collections'
+import { Route as AppNewDropsRouteImport } from './routes/app.new-drops'
+import { Route as AppPlansRouteImport } from './routes/app.plans'
 import { Route as CCategoryRouteImport } from './routes/c.$category'
 import { Route as LegalPolicyRouteImport } from './routes/legal.$policy'
 import { Route as ResourcesPageRouteImport } from './routes/resources.$page'
+import { Route as AppAnimationIdRouteImport } from './routes/app.animation.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,6 +44,11 @@ const AboutRoute = AboutRouteImport.update({
 const AffiliatesRoute = AffiliatesRouteImport.update({
   id: '/affiliates',
   path: '/affiliates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -79,6 +91,31 @@ const StatusRoute = StatusRouteImport.update({
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnimationsRoute = AppAnimationsRouteImport.update({
+  id: '/animations',
+  path: '/animations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCollectionsRoute = AppCollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNewDropsRoute = AppNewDropsRouteImport.update({
+  id: '/new-drops',
+  path: '/new-drops',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPlansRoute = AppPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => AppRoute,
+} as any)
 const CCategoryRoute = CCategoryRouteImport.update({
   id: '/c/$category',
   path: '/c/$category',
@@ -94,11 +131,17 @@ const ResourcesPageRoute = ResourcesPageRouteImport.update({
   path: '/resources/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAnimationIdRoute = AppAnimationIdRouteImport.update({
+  id: '/animation/$id',
+  path: '/animation/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliates': typeof AffiliatesRoute
+  '/app': typeof AppRouteWithChildren
   '/contact': typeof ContactRoute
   '/discover': typeof DiscoverRoute
   '/faq': typeof FaqRoute
@@ -107,9 +150,15 @@ export interface FileRoutesByFullPath {
   '/plans': typeof PlansRoute
   '/register': typeof RegisterRoute
   '/status': typeof StatusRoute
+  '/app/animations': typeof AppAnimationsRoute
+  '/app/collections': typeof AppCollectionsRoute
+  '/app/new-drops': typeof AppNewDropsRoute
+  '/app/plans': typeof AppPlansRoute
   '/c/$category': typeof CCategoryRoute
   '/legal/$policy': typeof LegalPolicyRoute
   '/resources/$page': typeof ResourcesPageRoute
+  '/app/': typeof AppIndexRoute
+  '/app/animation/$id': typeof AppAnimationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -123,15 +172,22 @@ export interface FileRoutesByTo {
   '/plans': typeof PlansRoute
   '/register': typeof RegisterRoute
   '/status': typeof StatusRoute
+  '/app/animations': typeof AppAnimationsRoute
+  '/app/collections': typeof AppCollectionsRoute
+  '/app/new-drops': typeof AppNewDropsRoute
+  '/app/plans': typeof AppPlansRoute
   '/c/$category': typeof CCategoryRoute
   '/legal/$policy': typeof LegalPolicyRoute
   '/resources/$page': typeof ResourcesPageRoute
+  '/app': typeof AppIndexRoute
+  '/app/animation/$id': typeof AppAnimationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/affiliates': typeof AffiliatesRoute
+  '/app': typeof AppRouteWithChildren
   '/contact': typeof ContactRoute
   '/discover': typeof DiscoverRoute
   '/faq': typeof FaqRoute
@@ -140,9 +196,15 @@ export interface FileRoutesById {
   '/plans': typeof PlansRoute
   '/register': typeof RegisterRoute
   '/status': typeof StatusRoute
+  '/app/animations': typeof AppAnimationsRoute
+  '/app/collections': typeof AppCollectionsRoute
+  '/app/new-drops': typeof AppNewDropsRoute
+  '/app/plans': typeof AppPlansRoute
   '/c/$category': typeof CCategoryRoute
   '/legal/$policy': typeof LegalPolicyRoute
   '/resources/$page': typeof ResourcesPageRoute
+  '/app/': typeof AppIndexRoute
+  '/app/animation/$id': typeof AppAnimationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -150,6 +212,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/affiliates'
+    | '/app'
     | '/contact'
     | '/discover'
     | '/faq'
@@ -158,9 +221,15 @@ export interface FileRouteTypes {
     | '/plans'
     | '/register'
     | '/status'
+    | '/app/animations'
+    | '/app/collections'
+    | '/app/new-drops'
+    | '/app/plans'
     | '/c/$category'
     | '/legal/$policy'
     | '/resources/$page'
+    | '/app/'
+    | '/app/animation/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -174,14 +243,21 @@ export interface FileRouteTypes {
     | '/plans'
     | '/register'
     | '/status'
+    | '/app/animations'
+    | '/app/collections'
+    | '/app/new-drops'
+    | '/app/plans'
     | '/c/$category'
     | '/legal/$policy'
     | '/resources/$page'
+    | '/app'
+    | '/app/animation/$id'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/affiliates'
+    | '/app'
     | '/contact'
     | '/discover'
     | '/faq'
@@ -190,15 +266,22 @@ export interface FileRouteTypes {
     | '/plans'
     | '/register'
     | '/status'
+    | '/app/animations'
+    | '/app/collections'
+    | '/app/new-drops'
+    | '/app/plans'
     | '/c/$category'
     | '/legal/$policy'
     | '/resources/$page'
+    | '/app/'
+    | '/app/animation/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AffiliatesRoute: typeof AffiliatesRoute
+  AppRoute: typeof AppRouteWithChildren
   ContactRoute: typeof ContactRoute
   DiscoverRoute: typeof DiscoverRoute
   FaqRoute: typeof FaqRoute
@@ -233,6 +316,13 @@ declare module '@tanstack/react-router' {
       path: '/affiliates'
       fullPath: '/affiliates'
       preLoaderRoute: typeof AffiliatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -291,6 +381,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/animations': {
+      id: '/app/animations'
+      path: '/animations'
+      fullPath: '/app/animations'
+      preLoaderRoute: typeof AppAnimationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/collections': {
+      id: '/app/collections'
+      path: '/collections'
+      fullPath: '/app/collections'
+      preLoaderRoute: typeof AppCollectionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/new-drops': {
+      id: '/app/new-drops'
+      path: '/new-drops'
+      fullPath: '/app/new-drops'
+      preLoaderRoute: typeof AppNewDropsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/plans': {
+      id: '/app/plans'
+      path: '/plans'
+      fullPath: '/app/plans'
+      preLoaderRoute: typeof AppPlansRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/c/$category': {
       id: '/c/$category'
       path: '/c/$category'
@@ -312,13 +437,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesPageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/animation/$id': {
+      id: '/app/animation/$id'
+      path: '/animation/$id'
+      fullPath: '/app/animation/$id'
+      preLoaderRoute: typeof AppAnimationIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
+
+interface AppRouteChildren {
+  AppAnimationsRoute: typeof AppAnimationsRoute
+  AppCollectionsRoute: typeof AppCollectionsRoute
+  AppNewDropsRoute: typeof AppNewDropsRoute
+  AppPlansRoute: typeof AppPlansRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppAnimationIdRoute: typeof AppAnimationIdRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAnimationsRoute: AppAnimationsRoute,
+  AppCollectionsRoute: AppCollectionsRoute,
+  AppNewDropsRoute: AppNewDropsRoute,
+  AppPlansRoute: AppPlansRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppAnimationIdRoute: AppAnimationIdRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AffiliatesRoute: AffiliatesRoute,
+  AppRoute: AppRouteWithChildren,
   ContactRoute: ContactRoute,
   DiscoverRoute: DiscoverRoute,
   FaqRoute: FaqRoute,

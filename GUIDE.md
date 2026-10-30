@@ -81,3 +81,19 @@ bun run build
 
 - Sample prices, statistics and creator content are placeholders. Replace them with real information before real use.
 - Login, payments, affiliate tracking and exports are demo screens only.
+## Dashboard (`/app`)
+
+| What | Where |
+| --- | --- |
+| Login / session (demo) | `src/lib/auth.ts`, `src/components/site/AccountForm.tsx` |
+| Layout (top bar, sidebar, drawer, toast) | `src/routes/app.tsx`, `src/components/app/AppShell.tsx`, `TopBar.tsx`, `Sidebar.tsx` |
+| Editor page (`/app/animation/:id`) | `src/routes/app.animation.$id.tsx`, `src/components/editor/*` |
+| Pages | `src/routes/app.index.tsx`, `app.new-drops.tsx`, `app.animations.tsx`, `app.collections.tsx`, `app.plans.tsx` |
+| Animation list (titles, icons, NEW) | `src/data/animations.ts` |
+| Preview videos (title -> thumb + preview mp4 URL), tab icons | `src/data/animation-videos.ts` |
+| Featured collections (name, count, image) | `src/data/app-collections.ts` |
+| Tab guess for the All animations page | `categoryOf()` in `src/data/animations.ts` |
+
+**Add a preview video**: open `src/data/animation-videos.ts` and add `"Exact Title": { thumb: "https://...mp4", preview: "https://...mp4" },` (`preview` is optional; the editor page uses it, cards use `thumb`). Animations without a video show the dark ccLeaf pattern.
+
+**Add an animation**: add one line to the `seed` list in `src/data/animations.ts`, then (optionally) add its title to `forYou`, `trends` or `newDrops`.
