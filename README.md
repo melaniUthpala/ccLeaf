@@ -2,6 +2,10 @@
 
 A responsive marketing website for a motion-graphics platform, built with React, TanStack Start and Tailwind CSS. It includes a home page with video previews, an animation catalog, pricing, FAQ, contact and account screens.
 
+## Live Demo
+
+[Visit ccLeaf Website](https://ccleaf-recreation.vercel.app/)
+
 > Learning project: the layout is a recreation of the public ccleaf.com website. Accounts, payments, support and video rendering are not connected – all forms are demo only.
 
 ## Features
@@ -50,6 +54,7 @@ See [GUIDE.md](GUIDE.md) for how to edit text, images, colors and how to deploy.
 ## Author
 
 Melani Uthpala – [GitHub](https://github.com/melaniUthpala)
+
 ## Dashboard (`/app`) — demo only
 
 After login the user lands in a replica of the ccLeaf app dashboard.
